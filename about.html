@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обо мне — Growing Landing</title>
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">Growing Landing</div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="about.html" class="active">Обо мне</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a href="index.html#contacts" class="btn">Связаться</a>
+  </header>
+
+  <main class="container">
+    <p class="breadcrumbs">Главная / Обо мне</p>
+    <h1>Обо мне</h1>
+    <p class="intro">Привет! Я начинающий веб-разработчик. Здесь вы можете узнать больше обо мне, моих проектах и навыках.</p>
+
+    <div class="layout">
+
+      <!-- Профиль -->
+      <section class="profile">
+        <div class="avatar">👩‍💻</div>
+        <h2>Гулёра</h2>
+        <p class="role">Веб-разработчик</p>
+        <p>Создаю современные веб-проекты и учусь новому каждый день.</p>
+      </section>
+
+      <section class="block block-blue">
+        <h3>Статус разработчика</h3>
+        <p class="row"><span>Количество проектов:</span> <b id="projectsCountOut"></b></p>
+        <p class="row"><span>Опыт (месяцы):</span> <b id="experienceOut"></b></p>
+        <p class="row"><span>Ваш возраст:</span> <b id="ageOut"></b></p>
+        <div class="result">
+          <span>Ваш уровень:</span>
+          <strong id="levelOut"></strong>
+        </div>
+        <p class="status"><span>Возраст:</span> <b id="ageStatusOut"></b></p>
+        <p class="status"><span>Junior:</span> <b id="juniorOut"></b></p>
+      </section>
+
+      <section class="block block-green">
+        <h3>Доступ и стоимость</h3>
+        <p class="row"><span>Ваш статус:</span> <b id="roleOut"></b></p>
+        <p class="row"><span>Вы зарегистрированы:</span> <b id="registeredOut"></b></p>
+        <p class="row"><span>Ваш возраст:</span> <b id="age2Out"></b></p>
+        <p class="row"><span>Базовая стоимость:</span> <b id="basePriceOut"></b></p>
+        <div class="result">
+          <strong id="accessOut"></strong>
+          <small id="accessNoteOut"></small>
+        </div>
+        <p class="status"><span>Скидка:</span> <b id="discountPercentOut"></b></p>
+        <p class="status"><span>Сумма скидки:</span> <b id="discountSumOut"></b></p>
+        <p class="total"><span>Итоговая стоимость:</span> <b id="finalPriceOut"></b></p>
+      </section>
+
+      <section class="block block-purple">
+        <h3>Категория проекта</h3>
+        <label for="projectType">Выберите категорию:</label>
+        <select id="projectType">
+          <option value="web" selected>Веб-сайт</option>
+          <option value="mobile">Мобильное приложение</option>
+          <option value="game">Игра</option>
+          <option value="design">UX/UI дизайн</option>
+          <option value="other">Другое</option>
+        </select>
+        <div class="result">
+          <strong id="categoryNameOut"></strong>
+          <small id="categoryDescOut"></small>
+          <small>Пример: <span id="categoryExampleOut"></span></small>
+        </div>
+        <blockquote>Я создаю веб-сайты, изучаю новые технологии и стремлюсь стать профессиональным разработчиком.</blockquote>
+      </section>
+
+      <section class="block block-pink">
+        <h3>Итоговая карточка разработчика</h3>
+        <ul class="card-list">
+          <li><span>Имя:</span> <b id="cardName"></b></li>
+          <li><span>Возраст:</span> <b id="cardAge"></b></li>
+          <li><span>Количество проектов:</span> <b id="cardProjects"></b></li>
+          <li><span>Опыт:</span> <b id="cardExperience"></b></li>
+          <li><span>Уровень:</span> <b id="cardLevel"></b></li>
+          <li><span>Статус Junior:</span> <b id="cardJunior"></b></li>
+          <li><span>Категория проекта:</span> <b id="cardCategory"></b></li>
+          <li><span>Описание:</span> <b id="cardDesc"></b></li>
+          <li><span>Пример проекта:</span> <b id="cardExample"></b></li>
+          <li><span>Доступ к проектам:</span> <b id="cardAccess"></b></li>
+          <li><span>Базовая стоимость:</span> <b id="cardBasePrice"></b></li>
+          <li><span>Скидка:</span> <b id="cardDiscount"></b></li>
+          <li><span>Итоговая стоимость:</span> <b id="cardFinalPrice"></b></li>
+          <li><span>Статус проекта:</span> <b id="cardProjectStatus"></b></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/about.js"></script>
+</body>
+</html>
