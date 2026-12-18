@@ -100,19 +100,20 @@
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Избранные <em>проекты.</em></h2></div>
             <p class="section-intro">Несколько учебных работ из моего портфолио.</p></div>
-        <div class="portfolio-controls" aria-label="Инструменты портфолио">
-                    <div class="portfolio-search">
+        <div class="portfolio-search">
             <label for="project-search">Поиск проектов</label>
             <div class="search-box">
                 <input type="search" id="project-search" placeholder="Название, описание или технология" autocomplete="off">
                 <button type="button" class="button button-outline" id="search-clear">Очистить</button>
             </div>
         </div>
+        <div class="portfolio-controls" aria-label="Инструменты портфолио">
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="category active" data-category="all">Все</button>
                 <button type="button" class="category" data-category="landing">Лендинги</button>
                 <button type="button" class="category" data-category="shop">Магазины</button>
                 <button type="button" class="category" data-category="app">Приложения</button>
+                <button type="button" class="favorites-filter" id="favorites-toggle" aria-pressed="false">♥ Избранное (<span id="favorites-count">0</span>)</button>
             </div>
             <div class="portfolio-selects">
                 <label class="select-field" for="tech"><span>Технология</span>
@@ -190,20 +191,22 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Отзывы о моих учебных работах.</p></div>
-            <div class="review-card" id="review-card">
-                <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
-                <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
-                    работа!»
-                </blockquote>
-                <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
-                    <div><strong id="review-author">Алина М.</strong><span
-                            id="review-role">Учебный отзыв</span></div>
+            <div class="reviews-slider">
+                <div class="review-card" id="review-card">
+                    <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
+                    <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
+                        работа!»
+                    </blockquote>
+                    <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
+                        <div><strong id="review-author">Алина М.</strong><span
+                                id="review-role">Учебный отзыв</span></div>
+                    </div>
                 </div>
-            </div>
-            <div class="review-controls"><span id="review-counter">01 / 03</span>
-                <div>
-                    <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
-                    <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+                <div class="review-controls"><span id="review-counter">01 / 03</span>
+                    <div>
+                        <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
+                        <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -230,7 +233,7 @@
                 <p>Расскажите о своём проекте, и я свяжусь с вами.</p><a href="mailto:hello@example.com"
                                                                            class="contact-email">hello@example.com
                     ↗</a></div>
-                        <form class="contact-form" id="contact-form" novalidate>
+            <form class="contact-form" id="contact-form" novalidate>
                 <label for="contact-name">Ваше имя</label>
                 <input id="contact-name" name="name" type="text" placeholder="Как вас зовут?" autocomplete="name">
                 <small class="field-error" id="name-error" aria-live="polite"></small>
@@ -264,15 +267,17 @@
                 </label>
                 <small class="field-error" id="agree-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
-                <p id="form-feedback" aria-live="polite"></p>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
+                <div id="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · <span id="visits"></span></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

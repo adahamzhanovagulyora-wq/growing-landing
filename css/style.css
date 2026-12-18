@@ -374,3 +374,22 @@ body.dark {
 @media (max-width: 34rem) {
     .search-box { flex-direction: column }
 }
+.contact-form #form-feedback { margin: 0; color: #7fe3bf; font-weight: 700 }
+[hidden] { display: none !important }
+
+.project-card { position: relative }
+.favorite-btn { position: absolute; top: .8rem; right: .8rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #e9e9f1; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #e0245e; font-size: 1.3rem; line-height: 1 }
+.favorite-btn:hover { background: #fff; transform: scale(1.08) }
+
+.favorites-filter { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 10rem; padding: .7rem 1rem; font-weight: 700 }
+.favorites-filter:hover { border-color: #e0245e; color: #e0245e }
+.favorites-filter.active { background: #e0245e; color: #fff; border-color: #e0245e }
+.dark .favorites-filter:not(.active) { background: #1c2040; border-color: #34385a; color: #e8e9f5 }
+
+.spinner { flex: none; display: inline-block; width: 16px; height: 16px; border: 3px solid rgba(255, 255, 255, .25); border-top-color: #c7b7ff; border-radius: 50%; animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+#form-status { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: .7rem; background: rgba(255, 255, 255, .06); font-weight: 700 }
+#form-status.loading { color: #c7b7ff }
+#form-status.success { color: #7fe3bf }
+#form-status.error { color: #ff9a9a }
+.contact-form .button:disabled { opacity: .6; cursor: not-allowed }

@@ -108,23 +108,6 @@ themeBtn.addEventListener("click", (event) => {
   console.log(event.type, event.target);
 });
 
-// Лаб. 11 — Задание 4
-themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-});
-
-// Лаб. 11 — Задание 5
-function updateThemeButton() {
-  const isDark = document.body.classList.contains("dark");
-  themeBtn.textContent = isDark ? "☀️" : "🌙";
-  themeBtn.setAttribute(
-    "aria-label",
-    isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
-  );
-  themeBtn.setAttribute("aria-pressed", String(isDark));
-}
-themeBtn.addEventListener("click", updateThemeButton);
-
 // Лаб. 11 — Задание 6
 const questions = document.querySelectorAll(".faq-question");
 console.log(questions.length);
@@ -318,6 +301,16 @@ function createProjectCard(project) {
   card.appendChild(image);
   card.appendChild(body);
 
+  // Лаб. 14 — Задание 07
+  const heart = document.createElement("button");
+  heart.type = "button";
+  heart.classList.add("favorite-btn");
+  heart.textContent = favorites.includes(project.id) ? "♥" : "♡";
+  heart.setAttribute("aria-pressed", String(favorites.includes(project.id)));
+  heart.setAttribute("aria-label", "Избранное");
+  heart.addEventListener("click", () => toggleFavorite(project.id));
+  card.appendChild(heart);
+
   return card;
 }
 
@@ -404,7 +397,12 @@ let sortBy = "default";
 // Лаб. 13 — Задание 05
 function updateProjects() {
   const searched = searchProjects(projects, query);
-  const byCategory = filterProjects(searched, category);
+
+  // Лаб. 14 — Задание 08
+  favoritesCount.textContent = favorites.length;
+  const byFavorites = filterFavorites(searched);
+
+  const byCategory = filterProjects(byFavorites, category);
   const byTechnology = filterByTechnology(byCategory, technology);
   const sorted = sortProjects(byTechnology, sortBy);
 
@@ -437,20 +435,12 @@ sortSelect.addEventListener("change", () => {
 });
 
 // Лаб. 13 — Задание 02
-searchInput.addEventListener("input", () => {
-  query = searchInput.value;
-  limit = 4;
-  updateProjects();
-});
-
 searchClear.addEventListener("click", () => {
   searchInput.value = "";
   query = "";
   limit = 4;
   updateProjects();
 });
-
-updateProjects();
 
 // Лаб. 13 — Задание 08–10
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
@@ -472,7 +462,6 @@ const messageError = document.querySelector("#message-error");
 const messageCount = document.querySelector("#message-count");
 const agreeInput = document.querySelector("#contact-agree");
 const agreeError = document.querySelector("#agree-error");
-const formFeedback = document.querySelector("#form-feedback");
 
 // Лаб. 13 — Задание 08
 function showResult(input, error, message) {
@@ -546,31 +535,14 @@ phoneInput.addEventListener("input", () => {
 });
 
 // Лаб. 13 — Задание 12
-messageInput.addEventListener("input", () => {
+function updateMessageCounter() {
   messageCount.textContent = messageInput.value.length;
-});
+}
 
-// Лаб. 13 — Задание 07, 13
-contactForm.addEventListener("submit", event => {
-  event.preventDefault();
-  formFeedback.textContent = "";
+messageInput.addEventListener("input", updateMessageCounter);
 
-  const isName = validateName();
-  const isEmail = validateEmail();
-  const isPhone = validatePhone();
-  const isService = validateService();
-  const isMessage = validateMessage();
-  const isAgreement = validateAgreement();
-
-  if (!(isName && isEmail && isPhone && isService && isMessage && isAgreement)) {
-    return;
-  }
-
-  const data = Object.fromEntries(new FormData(contactForm));
-  console.log(data);
-  formFeedback.textContent = "Спасибо, " + data.name.trim() + "! Сообщение обработано локально, без сервера.";
-
-  contactForm.reset();
+// Лаб. 13 — Задание 13
+function clearValidation() {
   contactForm.querySelectorAll("input, select, textarea").forEach(field => {
     field.classList.remove("invalid", "valid");
     field.removeAttribute("aria-invalid");
@@ -578,8 +550,7 @@ contactForm.addEventListener("submit", event => {
   contactForm.querySelectorAll(".field-error").forEach(error => {
     error.textContent = "";
   });
-  messageCount.textContent = "0";
-});
+}
 
 // Лаб. 13 — Задание 14
 const orderButtons = document.querySelectorAll(".order-btn");
@@ -588,7 +559,207 @@ orderButtons.forEach(button => {
   button.addEventListener("click", () => {
     serviceSelect.value = button.dataset.service;
     validateService();
+    const serviceTitle = serviceSelect.options[serviceSelect.selectedIndex].text;
+    messageInput.value = "Здравствуйте! Хочу заказать: " + serviceTitle + ".";
+    updateMessageCounter();
+    localStorage.setItem("draft", messageInput.value);
+    validateMessage();
     contactForm.scrollIntoView({ behavior: "smooth" });
     nameInput.focus({ preventScroll: true });
   });
 });
+
+// Лаб. 14 — Задание 01
+const jsonProjects = JSON.stringify(projects);
+const restored = JSON.parse(jsonProjects);
+console.log(typeof jsonProjects, restored.length);
+
+// Лаб. 14 — Задание 03
+function applyTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute(
+    "aria-label",
+    dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+  );
+}
+applyTheme(localStorage.getItem("theme") === "dark");
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
+});
+
+// Лаб. 14 — Задание 04
+function saveFilters() {
+  localStorage.setItem("filters", JSON.stringify({
+    category, technology, sortBy
+  }));
+}
+
+const saved = JSON.parse(localStorage.getItem("filters") ?? "{}");
+category = saved.category ?? category;
+technology = saved.technology ?? technology;
+sortBy = saved.sortBy ?? sortBy;
+
+categoryButtons.forEach(button => {
+  button.classList.toggle("active", button.dataset.category === category);
+});
+techSelect.value = technology;
+sortSelect.value = sortBy;
+
+categoryButtons.forEach(button => button.addEventListener("click", saveFilters));
+techSelect.addEventListener("change", saveFilters);
+sortSelect.addEventListener("change", saveFilters);
+
+// Лаб. 14 — Задание 05
+messageInput.value = localStorage.getItem("draft") ?? "";
+updateMessageCounter();
+messageInput.addEventListener("input", () => {
+  localStorage.setItem("draft", messageInput.value);
+});
+
+// Лаб. 14 — Задание 06
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+console.log(visits);
+document.querySelector("#visits").textContent = "Загрузок: " + visits;
+
+// Лаб. 14 — Задание 07
+let favorites = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+  } else {
+    favorites.push(id);
+  }
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  updateProjects();
+}
+
+// Лаб. 14 — Задание 08
+const favoritesButton = document.querySelector("#favorites-toggle");
+const favoritesCount = document.querySelector("#favorites-count");
+let onlyFavorites = false;
+
+function filterFavorites(items) {
+  return onlyFavorites
+    ? items.filter(p => favorites.includes(p.id))
+    : items;
+}
+
+favoritesButton.addEventListener("click", () => {
+  onlyFavorites = !onlyFavorites;
+  limit = 4;
+  favoritesButton.classList.toggle("active", onlyFavorites);
+  favoritesButton.setAttribute("aria-pressed", String(onlyFavorites));
+  updateProjects();
+});
+
+// Лаб. 14 — Задание 09–10
+const slider = document.querySelector(".reviews-slider");
+let intervalId = null;
+
+function startSlider() {
+  if (intervalId !== null) return;
+  intervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+  clearInterval(intervalId);
+  intervalId = null;
+}
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+startSlider();
+
+// Лаб. 14 — Задание 11
+function debounce(fn, delay = 300) {
+  let timerId;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delay);
+  };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  limit = 4;
+  delayedUpdate();
+});
+
+// Лаб. 14 — Задание 12
+function sendForm(success = true) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (success) resolve("Заявка принята!");
+      else reject(new Error("Ошибка отправки"));
+    }, 2000);
+  });
+}
+
+sendForm(true)
+  .then(console.log)
+  .catch(err => console.log(err.message))
+  .finally(() => console.log("Завершено"));
+
+sendForm(false)
+  .then(console.log)
+  .catch(err => console.log(err.message))
+  .finally(() => console.log("Завершено"));
+
+// Лаб. 14 — Задание 13
+let sending = false;
+
+contactForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (sending) return;
+  const checks = [
+    validateName(), validateEmail(), validatePhone(),
+    validateService(), validateMessage(), validateAgreement()
+  ];
+  if (!checks.every(Boolean)) {
+    formStatus.hidden = true;
+    return;
+  }
+  const data = Object.fromEntries(new FormData(contactForm));
+  console.log(data);
+  sending = true;
+  setState("loading", "Отправляем...");
+  try {
+    const result = await sendForm(Math.random() > 0.3);
+    contactForm.reset();
+    clearValidation();
+    updateMessageCounter();
+    localStorage.removeItem("draft");
+    setState("success", result);
+  } catch (err) {
+    setState("error", err.message);
+  } finally {
+    sending = false;
+    sendBtn.disabled = false;
+  }
+});
+
+// Лаб. 14 — Задание 14
+const formStatus = document.querySelector("#form-status");
+const statusSpinner = formStatus.querySelector(".spinner");
+const statusText = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+  formStatus.classList.remove("loading", "success", "error");
+  formStatus.classList.add(type);
+  formStatus.hidden = false;
+  statusSpinner.hidden = type !== "loading";
+  statusText.textContent = message;
+  sendBtn.disabled = type === "loading";
+}
+
+// Лаб. 14 — Задание 15
+updateProjects();
