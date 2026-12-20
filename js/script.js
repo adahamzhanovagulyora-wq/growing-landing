@@ -664,7 +664,7 @@ let intervalId = null;
 
 function startSlider() {
   if (intervalId !== null) return;
-  intervalId = setInterval(nextSlide, 5000);
+  intervalId = setInterval(nextSlide, 3000);
 }
 
 function stopSlider() {
