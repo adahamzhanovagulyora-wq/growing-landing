@@ -369,12 +369,10 @@ body.dark {
 .contact-form .valid { border-color: #51cba2; box-shadow: 0 0 0 1px #51cba2 }
 .contact-form input[type="checkbox"].invalid { outline: 2px solid #ff8a8a; outline-offset: 2px; box-shadow: none }
 .contact-form input[type="checkbox"].valid { box-shadow: none }
-.contact-form #form-feedback { margin: 0; color: #7fe3bf; font-weight: 700 }
 
 @media (max-width: 34rem) {
     .search-box { flex-direction: column }
 }
-.contact-form #form-feedback { margin: 0; color: #7fe3bf; font-weight: 700 }
 [hidden] { display: none !important }
 
 .project-card { position: relative }

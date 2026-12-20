@@ -761,5 +761,5 @@ function setState(type, message = "") {
   sendBtn.disabled = type === "loading";
 }
 
-// Лаб. 14 — Задание 15
+// Лаб. 14 — Задание 04
 updateProjects();
