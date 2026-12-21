@@ -6,7 +6,7 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -16,7 +16,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Blog</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Переключить на тёмную тему" aria-pressed="false">🌙</button>
         <a class="header-cta" href="#contact">Обсудить проект <span>↗</span></a>
@@ -91,6 +91,8 @@
                 <div><p class="section-label">02 / Чем занимаюсь</p>
                     <h2>Что я могу <em>создать.</em></h2></div>
                 <p class="section-intro">Современные сайты с аккуратной вёрсткой и интерактивностью.</p></div>
+            <p class="data-status" id="services-status" role="status" hidden></p>
+            <button class="button button-outline" id="services-retry" type="button" hidden>Повторить</button>
             <div class="cards" id="services-list"></div>
         </div>
     </section>
@@ -100,6 +102,9 @@
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Избранные <em>проекты.</em></h2></div>
             <p class="section-intro">Несколько учебных работ из моего портфолио.</p></div>
+        <p class="data-status" id="projects-status" role="status" hidden></p>
+        <button class="button button-outline" id="projects-retry" type="button" hidden>Повторить</button>
+        <div id="projects-content">
         <div class="portfolio-search">
             <label for="project-search">Поиск проектов</label>
             <div class="search-box">
@@ -141,6 +146,7 @@
         <p class="empty-state hidden" id="empty-state">Проекты не найдены. Попробуйте изменить фильтры.</p>
         <div class="show-more-wrap">
             <button type="button" class="button button-primary" id="show-more">Показать ещё</button>
+        </div>
         </div>
     </section>
 
@@ -191,7 +197,9 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Отзывы о моих учебных работах.</p></div>
-                        <div class="reviews-slider">
+            <p class="data-status" id="reviews-status" role="status" hidden></p>
+            <button class="button button-outline" id="reviews-retry" type="button" hidden>Повторить</button>
+            <div class="reviews-slider" id="reviews-content">
                 <div class="review-card" id="review-card">
                     <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                     <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -208,6 +216,26 @@
                         <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container" id="blog">
+        <div class="section-heading">
+            <div><p class="section-label">Blog</p>
+                <h2>Blog</h2></div>
+            <p class="section-intro">Публикации из JSONPlaceholder.</p></div>
+        <p class="data-status" id="blog-status" role="status" hidden></p>
+        <button class="button button-outline" id="blog-retry" type="button" hidden>Повторить</button>
+        <div id="blog-content">
+            <div class="blog-controls">
+                <input id="blog-search" type="search" placeholder="Поиск" autocomplete="off">
+                <select id="blog-author" aria-label="Автор"></select>
+            </div>
+            <div class="blog-grid" id="blog-list"></div>
+            <p class="empty-state" id="blog-empty" hidden>Публикации не найдены.</p>
+            <div class="show-more-wrap">
+                <button class="button button-primary" id="blog-more" type="button">Показать ещё</button>
             </div>
         </div>
     </section>

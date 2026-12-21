@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "Creative Studio", "description": "Лендинг для творческой студии с яркой главной страницей.", "category": "landing", "technologies": ["HTML", "CSS"], "rating": 5, "year": 2024, "image": "images/landing-1.svg" },
+  { "id": 2, "title": "Coffee House", "description": "Лендинг кофейни с меню и контактами.", "category": "landing", "technologies": ["HTML", "CSS"], "rating": 3, "year": 2023, "image": "images/landing-2.svg" },
+  { "id": 3, "title": "Travel Landing", "description": "Одностраничный сайт турагентства с блоком направлений.", "category": "landing", "technologies": ["HTML", "CSS", "JavaScript"], "rating": 4, "year": 2025, "image": "images/landing-3.svg" },
+  { "id": 4, "title": "Fitness Club", "description": "Сайт фитнес-клуба с расписанием и тарифами.", "category": "landing", "technologies": ["HTML", "CSS", "JavaScript"], "rating": 4, "year": 2026, "image": "images/landing-4.svg" },
+  { "id": 5, "title": "Shop Online", "description": "Интернет-магазин с каталогом и корзиной.", "category": "shop", "technologies": ["HTML", "CSS", "JavaScript"], "rating": 4, "year": 2025, "image": "images/shop-1.svg" },
+  { "id": 6, "title": "Book Store", "description": "Магазин книг с поиском по категориям.", "category": "shop", "technologies": ["HTML", "CSS"], "rating": 3, "year": 2024, "image": "images/shop-2.svg" },
+  { "id": 7, "title": "Sneaker Shop", "description": "Магазин кроссовок с карточками товаров.", "category": "shop", "technologies": ["HTML", "CSS", "JavaScript", "React"], "rating": 5, "year": 2026, "image": "images/shop-3.svg" },
+  { "id": 8, "title": "Gadget Market", "description": "Магазин гаджетов с фильтрами и сравнением.", "category": "shop", "technologies": ["HTML", "CSS", "JavaScript", "React"], "rating": 4, "year": 2025, "image": "images/shop-4.svg" },
+  { "id": 9, "title": "Task Manager", "description": "Приложение для планирования задач на день.", "category": "app", "technologies": ["HTML", "CSS", "JavaScript"], "rating": 5, "year": 2025, "image": "images/app-1.svg" },
+  { "id": 10, "title": "Weather App", "description": "Приложение с прогнозом погоды по городам.", "category": "app", "technologies": ["HTML", "CSS", "JavaScript", "React"], "rating": 4, "year": 2026, "image": "images/app-2.svg" },
+  { "id": 11, "title": "Notes App", "description": "Приложение для заметок с сохранением списка.", "category": "app", "technologies": ["HTML", "CSS", "JavaScript", "React"], "rating": 5, "year": 2026, "image": "images/app-3.svg" },
+  { "id": 12, "title": "Quiz App", "description": "Приложение-викторина с подсчётом баллов.", "category": "app", "technologies": ["HTML", "CSS", "JavaScript"], "rating": 3, "year": 2024, "image": "images/app-4.svg" }
+]

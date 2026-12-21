@@ -391,3 +391,22 @@ body.dark {
 #form-status.success { color: #7fe3bf }
 #form-status.error { color: #ff9a9a }
 .contact-form .button:disabled { opacity: .6; cursor: not-allowed }
+.data-status { margin: 0 0 1rem; padding: 1rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); text-align: center }
+#blog-content[hidden], #projects-content[hidden] { display: none !important }
+.blog-controls { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.2rem }
+.blog-controls input, .blog-controls select { border: 1px solid var(--border); border-radius: .7rem; padding: .85rem 1rem; background: #fafaff; color: var(--ink) }
+.blog-controls input { flex: 1; min-width: 12rem }
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem }
+.blog-card { display: flex; flex-direction: column; gap: .8rem; padding: 1.4rem; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; min-width: 0; overflow-wrap: anywhere }
+.blog-card h3, .blog-card p { margin: 0 }
+.blog-card p { color: var(--muted); font-size: .9rem; line-height: 1.7 }
+.blog-card .blog-author { color: var(--accent); font-weight: 800 }
+.blog-card .button { align-self: flex-start; margin-top: auto }
+.blog-comments { display: flex; flex-direction: column; gap: .6rem }
+.blog-comment { padding: .7rem; border-radius: .6rem; background: #f6f3ff }
+.blog-comment strong { font-size: .85rem }
+.dark .blog-card { background: #1c2040; border-color: #34385a }
+.dark .blog-comment { background: #151829 }
+.dark .blog-controls input, .dark .blog-controls select { background: #151829; border-color: #34385a; color: #e8e9f5 }
+@media (max-width: 60rem) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 40rem) { .blog-grid { grid-template-columns: 1fr } }
