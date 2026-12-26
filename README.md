@@ -40,8 +40,7 @@ HTML, CSS, JavaScript (Fetch API, Promise, async/await, ES Modules, Web Storage)
 Тестовую страницу `test.html` открывайте отдельно от сайта, чтобы `clear()` не затронул настройки сайта.
 
 ## Публичная ссылка
-
-https://ВАШ_ЛОГИН.github.io/НАЗВАНИЕ_РЕПО/
+https://adahamzhanovagulyora-wq.github.io/growing-landing
 
 ## Структура
 

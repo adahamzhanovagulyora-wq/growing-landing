@@ -26,7 +26,7 @@ function showBlogState(state, message = "") {
 
 // Лаб. 15 — Задание 10
 async function loadComments(postId) {
-  return requestJSON(base + "/posts/" + postId + "/comments");
+  return requestJSON(base + "/posts"+ postId + "/comments");
 }
 
 function filterPosts(posts, query, authorId) {
